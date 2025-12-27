@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Controle Financeiro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Controle Financeiro Pessoal</h1>
+            <p>Gerencie seus saldos, dívidas e gastos fixos em um só lugar</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card total">
+                <h2><i class="fas fa-wallet"></i> Saldo Disponível</h2>
+                <div class="total-value" id="value">R$ 0,00</div>
+                <p>Valor após pagar todas as dívidas e gastos fixos</p>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-plus-circle"></i> Adicionar Saldo</h2>
+                <form id="saldoForm">
+                    <div class="form-group">
+                        <label for="saldoValor">Valor (R$)</label>
+                        <input type="number" id="saldoValor" step="0.01" min="0" placeholder="Ex: 1252.20" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="saldoDescricao">Descrição (opcional)</label>
+                        <input type="text" id="saldoDescricao" placeholder="Ex: Salário, Freelance...">
+                    </div>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-plus"></i> Adicionar Saldo</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-minus-circle"></i> Adicionar Dívida/Gasto</h2>
+                <form id="dividaForm">
+                    <div class="form-group">
+                        <label for="dividaValor">Valor (R$)</label>
+                        <input type="number" id="dividaValor" step="0.01" min="0" placeholder="Ex: 8754.97" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dividaDescricao">Descrição (opcional)</label>
+                        <input type="text" id="dividaDescricao" placeholder="Ex: Cartão de crédito, Aluguel...">
+                    </div>
+                    <button type="submit" class="btn btn-danger"><i class="fas fa-plus"></i> Adicionar Dívida</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2><i class="fas fa-money-bill-wave"></i> Seus Saldos</h2>
+                <div class="list-container">
+                    <ul id="saldos">
+                        <!-- Saldos serão adicionados aqui dinamicamente -->
+                    </ul>
+                </div>
+                <button id="limparSaldos" class="btn" style="margin-top: 15px;"><i class="fas fa-trash"></i> Limpar Todos os Saldos</button>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-credit-card"></i> Suas Dívidas</h2>
+                <div class="list-container">
+                    <ul id="dividas">
+                        <!-- Dívidas serão adicionadas aqui dinamicamente -->
+                    </ul>
+                </div>
+                <button id="limparDividas" class="btn btn-danger" style="margin-top: 15px;"><i class="fas fa-trash"></i> Limpar Todas as Dívidas</button>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-cog"></i> Configurações</h2>
+                <div class="form-group">
+                    <label for="gastosFixos">Gastos Fixos Mensais (R$)</label>
+                    <input type="number" id="gastosFixos" step="0.01" min="0" value="1800" required>
+                </div>
+                <p style="margin-top: 15px; color: #7f8c8d; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Os gastos fixos são subtraídos do saldo total após pagar as dívidas.
+                </p>
+                <button id="resetAll" class="btn" style="margin-top: 20px; background-color: #95a5a6;"><i class="fas fa-redo"></i> Reiniciar Sistema</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total de Saldos</h3>
+                <div class="stat-value" id="totalSaldos">R$ 0,00</div>
+            </div>
+            <div class="stat-box">
+                <h3>Total de Dívidas</h3>
+                <div class="stat-value" id="totalDividas">R$ 0,00</div>
+            </div>
+            <div class="stat-box">
+                <h3>Gastos Fixos</h3>
+                <div class="stat-value gastos-fixos" id="totalGastosFixos">R$ 1.800,00</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
